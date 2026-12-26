@@ -1,0 +1,5 @@
+date,description,amount,direction,category
+2026-12-24,Swiggy,450,debit,Food & dining
+2026-02-31,Invalid test row,100,debit,Other
+2026-12-25,Bachat test cafe,125.50,debit,Food & dining
+2026-12-26,Bachat test refund,25.50,credit,Refund

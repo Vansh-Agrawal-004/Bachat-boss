@@ -1,5 +1,7 @@
 # Live service setup verification — 26 December 2026
 
+**Later update:** authenticated testing is now complete for CSV import, restart persistence, quests and coach on the configured account. See [the authenticated end-to-end report](2026-12-26-authenticated-e2e.md). The pending notes below record earlier setup stages.
+
 ## Supabase connection
 
 Passed: project authentication settings endpoint (HTTP 200), email provider enabled, migrated workspace RPC exists and denies unsigned-in execution. App is running in Supabase mode with Sarvam configured. Keys were read from gitignored `.env.local`; no key values are included in output or this report.

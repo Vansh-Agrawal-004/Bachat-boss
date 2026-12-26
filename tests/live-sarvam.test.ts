@@ -27,6 +27,7 @@ describe.skipIf(!live)(
         );
         expect(response.source).toBe("sarvam");
         expect(response.reply.length).toBeGreaterThan(10);
+        expect(response.reply).not.toMatch(/\bUI\b|\bAPI\b|यूआई|एपीआई/);
         expect(state.aiRuns[0].outcome).toBe("success");
         if (language === "hi")
           expect(response.reply).toMatch(/[\u0900-\u097F]/);

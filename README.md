@@ -39,7 +39,7 @@ Demo mode accepts the included synthetic CSV only. Sessions are isolated by an H
 4. Set `APP_ORIGIN` to the exact deployed origin, with no trailing slash.
 5. Restart the server, sign in using the emailed link and import a supported CSV.
 
-Never put a Supabase service-role key in the app. Production account integration still requires smoke testing against your provisioned Supabase project; embedded PostgreSQL tests exercise the migration/RLS/RPC semantics, not hosted email delivery or Supabase infrastructure.
+Never put a Supabase service-role key in the app. The configured Supabase project passed authenticated import, quest and restart-persistence checks; repeat smoke tests for each new deployment. Embedded PostgreSQL tests separately exercise migration/RLS/RPC semantics.
 
 ### CSV contract
 
@@ -55,7 +55,7 @@ date,description,amount,direction,category
 
 Set `SARVAM_API_KEY` on the server. Models are configured in `.env.example`; adjust to the versions/speakers available to your Sarvam account. The coach uses `sarvam-105b`; voice input uses `saaras:v4`; speech defaults to stable `bulbul:v3`/`shubh`, with model and speaker overridable together. [Provider docs](https://docs.sarvam.ai/api/getting-started/models).
 
-The coach requires explicit consent to send the message and a minimal summary. Merchant descriptions and account IDs are excluded from the summary. Voice recording is limited to 20 seconds / 2 MB and requires confirmation before sending a transcript. Missing credentials, invalid provider replies and upstream failures produce clearly labelled built-in guidance. No model response directly changes financial records. Live provider calls have not been verified without an account key.
+The coach requires explicit consent to send the message and a minimal summary. Merchant descriptions and account IDs are excluded from the summary. Voice recording is limited to 20 seconds / 2 MB and requires confirmation before sending a transcript. Missing credentials, invalid provider replies and upstream failures produce clearly labelled built-in guidance. No model response directly changes financial records. Live coach calls in English and Hindi and a synthetic speech round-trip passed with the configured account key; see the verification report.
 
 ## Architecture and maintenance
 
@@ -91,3 +91,5 @@ This first release is a spending-and-quests application. Portfolio aggregation, 
 ## Guided service setup
 
 For exact dashboard clicks and local variable names, follow [Connect Supabase and Sarvam](docs/runbooks/service-setup.md). `npm run setup:check` checks local configuration without revealing keys; add `-- --live` to run synthetic provider connection checks. Live credentials and a signed-in session are required before hosted end-to-end tests can pass. Synthetic browser tests run separately on port 3100.
+
+CSV import also supports **Paste CSV instead**, useful in mobile/embedded browsers where file selection is unavailable. File and paste paths share column mapping and validation. See the [authenticated end-to-end verification report](docs/verification/2026-12-26-authenticated-e2e.md) for live Supabase persistence, quest and Sarvam results and explicit test limits.

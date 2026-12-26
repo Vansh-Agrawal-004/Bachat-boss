@@ -1855,3 +1855,23 @@ td select {
     scroll-behavior: auto !important;
   }
 }
+
+.csv-paste {
+  margin-top: 18px;
+  color: var(--green);
+  font-size: 12px;
+}
+.csv-paste summary {
+  cursor: pointer;
+  padding: 5px 0;
+}
+.csv-paste textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px;
+  font: 11px/1.7 monospace;
+  color: var(--ink);
+  background: white;
+}

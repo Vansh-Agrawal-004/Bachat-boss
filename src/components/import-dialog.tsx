@@ -45,6 +45,15 @@ export function ImportDialog({
     run,
     previewCsv,
   } = controller;
+  function acceptCsv(text: string) {
+    setCsv(text);
+    const parsed = Papa.parse(text, {
+      header: true,
+      preview: 1,
+      transformHeader: (header) => header.trim(),
+    });
+    setHeaders(parsed.meta.fields ?? []);
+  }
   return (
     <>
       {importOpen && (
@@ -97,16 +106,25 @@ export function ImportDialog({
                           if (file.size > 1_000_000)
                             throw new Error("Choose a CSV under 1 MB.");
                           const text = await file.text();
-                          setCsv(text);
-                          const parsed = Papa.parse(text, {
-                            header: true,
-                            preview: 1,
-                          });
-                          setHeaders(parsed.meta.fields ?? []);
+                          acceptCsv(text);
                         })
                       }
                     />
                   </label>
+                  <details className="csv-paste">
+                    <summary>Paste CSV instead</summary>
+                    <label>
+                      CSV content
+                      <textarea
+                        aria-label="CSV content"
+                        rows={6}
+                        maxLength={1_000_000}
+                        value={csv}
+                        onChange={(event) => acceptCsv(event.target.value)}
+                        placeholder="date,description,amount,direction,category"
+                      />
+                    </label>
+                  </details>
                   {csv && (
                     <>
                       <div className="mapping-grid">

@@ -40,7 +40,7 @@ export async function coach(
   state.aiRuns.push({
     id: crypto.randomUUID(),
     model: chatModel(),
-    promptVersion: "coach.v2",
+    promptVersion: "coach.v3",
     inputVersion: `workspace:${state.revision}`,
     outcome,
     durationMs: Date.now() - started,
