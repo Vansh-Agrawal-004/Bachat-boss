@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "setup:check": "node --env-file-if-exists=.env.local scripts/check-setup.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",

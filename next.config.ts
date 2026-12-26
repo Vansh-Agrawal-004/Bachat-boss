@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  distDir: process.env.BACHAT_TEST_SERVER === "1" ? ".next-test" : ".next",
   poweredByHeader: false,
   serverExternalPackages: [],
   async headers() {

@@ -1,0 +1,73 @@
+# Connect Supabase and Sarvam
+
+Use **http://127.0.0.1:3000** consistently while setting up. Localhost and 127.0.0.1 have different cookies.
+
+## 1. Supabase project and keys
+
+1. Open https://supabase.com/dashboard and sign in.
+2. Create a new project named `bachat-boss`, or choose a dedicated empty project. Keep the database password in your password manager; the app does not need it. Wait for the project to finish provisioning.
+3. Open **Connect** in the project dashboard and copy **Project URL** into `NEXT_PUBLIC_SUPABASE_URL` in `.env.local`.
+4. Open **Settings → API Keys**. Copy the **publishable** key beginning `sb_publishable_` into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Do not use a secret or service-role key.
+5. Open **SQL Editor → New query**, paste the entire contents of `supabase/migrations/202612260001_workspace.sql`, and run it once in this dedicated project. It creates the tables, ownership policies and persistence functions. On an existing project where it has already been applied, do not rerun it; tell the developer instead.
+6. Open **Authentication → URL Configuration**. Set **Site URL** to `http://127.0.0.1:3000`. Add `http://127.0.0.1:3000/auth/callback` to **Redirect URLs**, then save.
+7. Under **Authentication → Sign In / Providers → Email**, confirm email sign-in is enabled. Under **Authentication → Email → Templates**, update the sign-in link in **both Magic link / OTP and Confirm sign up** templates to the HTML below. The app accepts this token-hash callback as recommended for server-rendered authentication. Built-in email delivery may restrict recipients/rate; start with the email associated with your Supabase account. If delivery is restricted, configure a supported SMTP provider rather than disabling authentication checks.
+
+```html
+<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email"
+  >Sign in to Bachat Boss</a
+>
+```
+
+Sources: https://supabase.com/docs/guides/getting-started/api-keys and https://supabase.com/docs/guides/auth/redirect-urls
+
+## 2. Sarvam key
+
+1. Open https://indus.sarvam.ai/ and sign in with the account associated with your hackathon registration.
+2. Open **API Keys / Key Management** in the selected workspace.
+3. Create a key named `bachat-boss-local`. Copy its value immediately into `SARVAM_API_KEY` in `.env.local`; the dashboard may show it only once.
+4. Confirm the workspace has credits. Do not add a paid plan just to complete setup; investigate hackathon credits first if none are visible.
+
+Source: https://docs.sarvam.ai/api-reference/authentication
+
+## 3. Local configuration
+
+The file `.env.local` already exists, is ignored by Git, and has owner-only read/write permissions. Add the real values on your computer, not in chat:
+
+```dotenv
+APP_MODE=supabase
+APP_ORIGIN=http://127.0.0.1:3000
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_YOUR_VALUE
+SARVAM_API_KEY=YOUR_VALUE
+SARVAM_CHAT_MODEL=sarvam-105b
+SARVAM_STT_MODEL=saaras:v4
+SARVAM_TTS_MODEL=bulbul:v3
+SARVAM_TTS_SPEAKER=shubh
+```
+
+Set APP_MODE=supabase after applying the SQL. Keep model/speaker defaults unless your account reports that a version is unavailable.
+
+## 4. Verification
+
+```sh
+npm run setup:check
+npm run setup:check -- --live
+npm run dev
+```
+
+The checker hides key values and upstream response bodies. `--live` calls Supabase public auth/settings and an unsigned-in workspace RPC, plus Sarvam chat, text-to-speech and speech-to-text using one synthetic sentence. These provider calls consume a small amount of credit. A successful unsigned-in permission denial only establishes that the RPC exists and denies anonymous execution; it does not prove signed-in persistence or full RLS isolation.
+
+Restart the main server after editing environment values. Sign in at http://127.0.0.1:3000 with your email. Open the fresh email link in the **same browser** that requested it. The developer can continue authenticated tests once you are signed in; no database password or elevated Supabase key is required by the application.
+
+Live application checklist:
+
+- Sign-in and callback preserve the host and authenticated cookies.
+- Sample CSV imports into the real workspace once; reload preserves it.
+- Discovery evidence matches the source records.
+- Quest check-in creates exactly one XP award and the correctly labelled saving entry.
+- Coach reports `source=sarvam`, not the offline fallback.
+- English/Hindi coach, Bulbul audio and Saaras transcript work; transcript is reviewed before sending.
+- Export and per-user isolation are verified with synthetic test data.
+- Any destructive cleanup is limited to agreed disposable test data.
+
+The standard `npm run test:e2e` suite uses its own synthetic server at port 3100 with live Sarvam disabled, and never reuses the signed-in server on port 3000. Hosted sign-in delivery and provider calls must be reported separately from those synthetic checks.

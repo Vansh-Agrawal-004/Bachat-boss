@@ -87,3 +87,7 @@ Unit tests cover money, imports, quests, provider failures and HTTP boundaries. 
 This first release is a spending-and-quests application. Portfolio aggregation, bank sync, goals, notifications, detailed correction/reversal workflows and deleting the authentication identity are follow-up work. Workspace deletion removes financial/game data, not the sign-in account. The current rate limiter is process-local; use a shared gateway limiter before scaling publicly. PostgreSQL saves use a bounded atomic aggregate replacement; move to incremental RPCs before increasing limits. See the implementation ADR for details.
 
 **Savings labels:** reviewing a charge earns XP without claiming savings. A cancellation amount is a user-reported expected monthly reduction; it is not multiplied into annual realised savings. Cash flow is not account balance or net worth.
+
+## Guided service setup
+
+For exact dashboard clicks and local variable names, follow [Connect Supabase and Sarvam](docs/runbooks/service-setup.md). `npm run setup:check` checks local configuration without revealing keys; add `-- --live` to run synthetic provider connection checks. Live credentials and a signed-in session are required before hosted end-to-end tests can pass. Synthetic browser tests run separately on port 3100.

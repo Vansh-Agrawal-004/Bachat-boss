@@ -1,4 +1,20 @@
 import { AppError } from "@/platform/errors";
+
+/** Preserve the external host through OAuth/PKCE redirects and reverse proxies. */
+export function applicationOrigin(request: Request) {
+  const configured = process.env.APP_ORIGIN;
+  const host = request.headers.get("host");
+  const url = new URL(configured || request.url);
+  if (!configured && host) url.host = host;
+  if (
+    !["http:", "https:"].includes(url.protocol) ||
+    url.username ||
+    url.password ||
+    (configured && (url.origin !== configured || (host && url.host !== host)))
+  )
+    throw new AppError("ORIGIN_REJECTED", "Invalid application origin.", 403);
+  return url.origin;
+}
 /** Match the browser origin against the externally addressed Host, not Next's internal URL. */
 export function assertSameOrigin(origin: string | null, host: string | null) {
   if (!origin || !host)

@@ -75,12 +75,28 @@ export function useDashboard() {
     let active = true;
     api<Overview>("overview")
       .then((result) => {
-        if (active) setData(result);
+        if (active) {
+          setData(result);
+          if (
+            new URLSearchParams(window.location.search).get("auth") === "failed"
+          ) {
+            setError(
+              "That sign-in link expired or could not be verified. Request a fresh link and open it in the same browser.",
+            );
+          }
+        }
       })
       .catch((e) => {
         if (active) {
           if (e.message.includes("Sign in")) setSignedOut(true);
           else setError(e.message);
+          if (
+            new URLSearchParams(window.location.search).get("auth") === "failed"
+          ) {
+            setError(
+              "That sign-in link expired or could not be verified. Request a fresh link and open it in the same browser.",
+            );
+          }
         }
       })
       .finally(() => {
