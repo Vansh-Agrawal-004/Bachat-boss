@@ -112,19 +112,34 @@ if (live && configured("SARVAM_API_KEY")) {
         headers,
         body: JSON.stringify({
           model: process.env.SARVAM_CHAT_MODEL || "sarvam-105b",
-          reasoning_effort: null,
-          max_tokens: 32,
+          reasoning_effort: "none",
+          max_tokens: 700,
+          response_format: { type: "json_object" },
           messages: [
-            { role: "user", content: "Reply with the single word ready." },
+            {
+              role: "system",
+              content:
+                "Return JSON with only a reply field containing a short greeting.",
+            },
+            { role: "user", content: "Hello Boss." },
           ],
         }),
       },
     );
     const payload = await response.json().catch(() => ({}));
+    const content = payload.choices?.[0]?.message?.content;
+    let validReply = false;
+    try {
+      validReply = typeof JSON.parse(content).reply === "string";
+    } catch {
+      /* malformed or truncated response */
+    }
     report(
-      response.ok && typeof payload.choices?.[0]?.message?.content === "string",
+      response.ok &&
+        validReply &&
+        payload.choices?.[0]?.finish_reason !== "length",
       "Sarvam chat",
-      `HTTP ${response.status}; response value hidden`,
+      `HTTP ${response.status}; structured response validated, value hidden`,
     );
   } catch {
     report(false, "Sarvam chat", "request failed or timed out");

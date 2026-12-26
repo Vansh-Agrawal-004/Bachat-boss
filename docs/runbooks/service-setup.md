@@ -68,3 +68,9 @@ Live application checklist:
 - Any destructive cleanup is limited to agreed disposable test data.
 
 The standard `npm run test:e2e` suite uses its own synthetic server at port 3100 with live Sarvam disabled, and never reuses the signed-in server on port 3000. Hosted sign-in delivery and provider calls must be reported separately from those synthetic checks.
+
+### Repeatable live Sarvam adapter checks
+
+`npm run test:live:sarvam` loads the local keys and explicitly opts into three live adapter tests: English coach, Hindi coach and synthetic speech round-trip. Each coach test requires `source=sarvam`, so fallback responses cannot count as success. The regular suite skips these cases. This command consumes a small amount of credit and does not touch Supabase workspace records.
+
+The chat adapter uses the V2 `reasoning_effort=none` setting and strict JSON Schema; JSON object mode alone does not enforce a reply field. The setup checker validates a structured response and uses a sufficient output budget.

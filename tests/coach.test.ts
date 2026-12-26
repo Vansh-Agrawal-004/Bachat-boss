@@ -56,6 +56,10 @@ describe("Sarvam boundary", () => {
     expect(result.source).toBe("sarvam");
     const sent = JSON.parse(fetcher.mock.calls[0][1].body);
     expect(sent.model).toBe("sarvam-105b");
+    expect(sent.reasoning_effort).toBe("none");
+    expect(sent.response_format.type).toBe("json_schema");
+    expect(sent.response_format.json_schema.strict).toBe(true);
+    expect(sent.response_format.json_schema.schema.required).toEqual(["reply"]);
     expect(sent.messages[0].content).not.toContain(state.accountId);
     expect(sent.messages[0].content).not.toContain("description");
   });

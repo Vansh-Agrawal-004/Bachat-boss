@@ -12,6 +12,7 @@ import type { Mapping } from "@/modules/imports/application/parse-csv";
 import type { View, Overview, Chat } from "./contracts";
 import { api } from "./api";
 export function useDashboard() {
+  const [appMode, setAppMode] = useState<"demo" | "supabase" | null>(null);
   const [view, setView] = useState<View>("Overview"),
     [data, setData] = useState<Overview | null>(null),
     [error, setError] = useState(""),
@@ -73,6 +74,13 @@ export function useDashboard() {
   }, []);
   useEffect(() => {
     let active = true;
+    api<{ mode: "demo" | "supabase" }>("config")
+      .then((config) => {
+        if (active) setAppMode(config.mode);
+      })
+      .catch(() => {
+        /* overview reports configuration failures */
+      });
     api<Overview>("overview")
       .then((result) => {
         if (active) {
@@ -269,6 +277,7 @@ export function useDashboard() {
   }
 
   return {
+    appMode,
     view,
     setView,
     data,

@@ -43,6 +43,7 @@ const views: { label: View; icon: typeof Wallet }[] = [
 export function Dashboard() {
   const controller = useDashboard();
   const {
+    appMode,
     view,
     setView,
     data,
@@ -125,9 +126,11 @@ export function Dashboard() {
             <div>
               <strong>Your workspace</strong>
               <span>
-                {data?.mode === "supabase"
+                {(data?.mode ?? appMode) === "supabase"
                   ? "Private account"
-                  : "Synthetic demo"}
+                  : appMode === "demo"
+                    ? "Synthetic demo"
+                    : "Connecting…"}
               </span>
             </div>
             <ShieldCheck size={17} />
@@ -159,9 +162,13 @@ export function Dashboard() {
           <div className="mode-banner">
             <span>
               <span className="status-dot" />
-              {data?.mode === "supabase"
-                ? "Private workspace · INR"
-                : "Try the synthetic demo · No real bank data · Resets on restart"}
+              {(data?.mode ?? appMode) === "supabase"
+                ? signedOut
+                  ? "Private workspace · Sign in to continue"
+                  : "Private workspace · INR"
+                : appMode === "demo"
+                  ? "Try the synthetic demo · No real bank data · Resets on restart"
+                  : "Connecting your workspace…"}
             </span>
             <span className="hide-mobile">
               Built for small wins <Leaf size={13} />
