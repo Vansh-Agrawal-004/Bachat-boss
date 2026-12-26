@@ -81,8 +81,9 @@ export function CoachPanel({
                 onChange={(e) => setConsent(e.target.checked)}
               />
               <span>
-                I agree to send my message and a minimal financial summary to
-                Sarvam. Voice sends the recording or response text too.
+                {data?.mode === "playground"
+                  ? "I understand this playground uses built-in guidance. Messages stay in this tab; sign in for live Sarvam chat and voice."
+                  : "I agree to send my message and a minimal financial summary to Sarvam. Voice sends the recording or response text too."}
               </span>
             </label>
             <form

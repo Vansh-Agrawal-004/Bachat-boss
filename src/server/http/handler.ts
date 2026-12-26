@@ -10,7 +10,7 @@ import { requestEmailSignIn } from "@/platform/auth/sign-in";
 import { log } from "@/platform/telemetry/log";
 import { rateLimit } from "@/platform/telemetry/rate-limit";
 import { summarize } from "@/modules/money/domain/money";
-import { categories } from "@/modules/money/domain/types";
+import { emptyState, categories } from "@/modules/money/domain/types";
 import { discover } from "@/modules/insights/domain/discover";
 import {
   previewImport,
@@ -51,6 +51,24 @@ async function execute(
       return NextResponse.json(
         { mode: mode(), aiConnected: Boolean(process.env.SARVAM_API_KEY) },
         { headers: { "Cache-Control": "no-store" } },
+      );
+    if (route === "demo-sample" && request.method === "GET")
+      return NextResponse.json(
+        previewImport(emptyState(), sampleCsv, {
+          date: "date",
+          description: "description",
+          amount: "amount",
+          direction: "direction",
+          category: "category",
+          dateFormat: "YYYY-MM-DD",
+        }),
+        { headers: { "Cache-Control": "public, max-age=3600" } },
+      );
+    if (process.env.PUBLIC_PLAYGROUND_ONLY === "1")
+      throw new AppError(
+        "PLAYGROUND_ONLY",
+        "This release is a sample playground. Private accounts are not enabled here.",
+        503,
       );
     if (route === "auth/login" && request.method === "POST") {
       const { email } = z

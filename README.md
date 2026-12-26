@@ -6,9 +6,13 @@ Import transactions, understand spending, choose a small quest, and collect XP f
 
 ![Bachat Boss synthetic dashboard](docs/screenshots/desktop.png)
 
+## Public demo and submission
+
+A no-sign-in synthetic playground is available at `/demo`. Its progress stays in the visitor's browser tab, and its coach is explicitly built-in guidance. Signed-in accounts use Supabase and live Sarvam. See [release status](docs/verification/public-release.md) for the verified public URL and [submission kit](docs/submission/README.md) for the brief and walkthrough.
+
 ## Run locally
 
-Requires Node.js 24+ and npm. No external credentials are needed for the synthetic demo.
+Requires Node.js 24.x and npm. No external credentials are needed for the synthetic demo.
 
 ```sh
 npm ci
@@ -65,6 +69,7 @@ The coach requires explicit consent to send the message and a minimal summary. M
 - [Operations and deployment](docs/runbooks/operations.md)
 - [Requirements and test traceability](docs/architecture/traceability.md)
 - [API reference](docs/architecture/API.md)
+- [Public playground design](docs/decisions/0003-public-playground.md)
 
 `src/modules` holds framework-independent financial/game rules. `src/platform` holds authentication, repositories and telemetry. `src/integrations/sarvam` owns provider calls. Thin Next.js handlers delegate to `src/server/http`. Feature UI components share a typed controller; UI contains no financial calculations beyond formatting and parsing user-entered amounts.
 

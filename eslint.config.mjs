@@ -5,6 +5,7 @@ const config = [
   ...nextTs,
   {
     ignores: [
+      ".deployment/**",
       ".next/**",
       ".next-test/**",
       "next-env.d.ts",

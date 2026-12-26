@@ -1,5 +1,7 @@
 # Operations and deployment
 
+See the [Vercel release runbook](vercel-release.md) for the public playground and full-app deployment paths, and [release status](../verification/public-release.md) for actual verification.
+
 ## Environments
 
 Local/synthetic: `APP_MODE=demo`, one Node process. Real accounts/deployment: `APP_MODE=supabase`, configured Auth, applied SQL migration and publishable credentials. Never configure a service-role key in the web application. Use Node 24+; install with `npm ci`; run `npm run build` then `npm start`. A managed Next.js host can use the same commands. Serverless/multiple-instance demo storage is unsupported. App-level rate limits are per process; add a shared gateway limit before public scaling. Requests contain financial data: preserve HTTPS and do not enable request-body logging at the host.

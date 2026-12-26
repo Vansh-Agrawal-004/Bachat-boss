@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { api, ApiError } from "./api";
 import {
@@ -49,7 +50,14 @@ export function LoginPanel({ onStart }: { onStart: () => void }) {
     <section className="login panel">
       <span className="eyebrow">YOUR PRIVATE MONEY SPACE</span>
       <h1>Welcome to Bachat Boss.</h1>
-      <p>Sign in with a secure email link to get started.</p>
+      <p>Turn everyday spending into small saving quests.</p>
+      <Link href="/demo" className="primary">
+        Try the sample playground
+      </Link>
+      <p>
+        No sign-in needed. Synthetic data, browser-only progress and built-in
+        coach guidance. Sign in below for private CSV imports and live Sarvam.
+      </p>
       <form
         onSubmit={(e) => {
           e.preventDefault();

@@ -13,6 +13,10 @@ export async function api<T>(
   method = "GET",
   data?: unknown,
 ): Promise<T> {
+  if (typeof window !== "undefined" && window.location.pathname === "/demo") {
+    const { playgroundApi } = await import("@/platform/playground/client");
+    return playgroundApi<T>(path, method, data);
+  }
   const response = await fetch(`/api/${path}`, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},

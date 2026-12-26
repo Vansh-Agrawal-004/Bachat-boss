@@ -6,8 +6,11 @@ vi.mock("@/platform/auth/context", () => ({
   context: vi.fn(),
   mode: () => "supabase",
 }));
-import { POST } from "@/server/http/handler";
-afterEach(() => vi.resetAllMocks());
+import { GET, POST } from "@/server/http/handler";
+afterEach(() => {
+  vi.resetAllMocks();
+  vi.unstubAllEnvs();
+});
 it("returns provider identity and Retry-After metadata without leaking the upstream body", async () => {
   send.mockResolvedValue({
     error: {
@@ -34,4 +37,29 @@ it("returns provider identity and Retry-After metadata without leaking the upstr
   expect(payload.error.code).toBe("SIGN_IN_PROVIDER_LIMIT");
   expect(payload.error.retryAfterSeconds).toBe(3600);
   expect(payload.error.message).not.toContain("upstream diagnostic");
+});
+
+it("disables private endpoints in a public-only release while serving the sample preview", async () => {
+  vi.stubEnv("PUBLIC_PLAYGROUND_ONLY", "1");
+  const privateResponse = await GET(
+    new NextRequest("http://127.0.0.1:3000/api/account/export"),
+    {
+      params: Promise.resolve({ path: ["account", "export"] }),
+    },
+  );
+  expect(privateResponse.status).toBe(503);
+  expect((await privateResponse.json()).error.code).toBe("PLAYGROUND_ONLY");
+  const sampleResponse = await GET(
+    new NextRequest("http://127.0.0.1:3000/api/demo-sample"),
+    {
+      params: Promise.resolve({ path: ["demo-sample"] }),
+    },
+  );
+  expect(sampleResponse.status).toBe(200);
+  const sample = await sampleResponse.json();
+  expect(sample.rows).toHaveLength(20);
+  expect(
+    sample.rows.every((row: { errors: string[] }) => row.errors.length === 0),
+  ).toBe(true);
+  expect(send).not.toHaveBeenCalled();
 });

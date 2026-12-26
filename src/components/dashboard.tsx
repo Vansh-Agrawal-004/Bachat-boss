@@ -123,9 +123,11 @@ export function Dashboard() {
               <span>
                 {(data?.mode ?? appMode) === "supabase"
                   ? "Private account"
-                  : appMode === "demo"
-                    ? "Synthetic demo"
-                    : "Connecting…"}
+                  : data?.mode === "playground"
+                    ? "Sample playground"
+                    : appMode === "demo"
+                      ? "Synthetic demo"
+                      : "Connecting…"}
               </span>
             </div>
             <ShieldCheck size={17} />
@@ -161,12 +163,22 @@ export function Dashboard() {
                 ? signedOut
                   ? "Private workspace · Sign in to continue"
                   : "Private workspace · INR"
-                : appMode === "demo"
-                  ? "Try the synthetic demo · No real bank data · Resets on restart"
-                  : "Connecting your workspace…"}
+                : data?.mode === "playground"
+                  ? "Sample playground · Synthetic data · Saved in this tab"
+                  : appMode === "demo"
+                    ? "Try the synthetic demo · No real bank data · Resets on restart"
+                    : "Connecting your workspace…"}
             </span>
             <span className="hide-mobile">
-              Built for small wins <Leaf size={13} />
+              {data?.mode === "playground" ? (
+                <Link href="https://github.com/Vansh-Agrawal-004/Bachat-boss">
+                  Project &amp; live Sarvam setup
+                </Link>
+              ) : (
+                <>
+                  Built for small wins <Leaf size={13} />
+                </>
+              )}
             </span>
           </div>
           {error && (

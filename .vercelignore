@@ -1,0 +1,11 @@
+.env*
+.git/
+.next/
+.next-test/
+node_modules/
+.deployment/
+playwright-report/
+test-results/
+coverage/
+docs/
+tests/
