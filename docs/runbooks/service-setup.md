@@ -54,7 +54,7 @@ npm run dev
 
 The checker hides key values and upstream response bodies. `--live` calls Supabase public auth/settings and an unsigned-in workspace RPC, plus Sarvam chat, text-to-speech and speech-to-text using one synthetic sentence. These provider calls consume a small amount of credit. A successful unsigned-in permission denial only establishes that the RPC exists and denies anonymous execution; it does not prove signed-in persistence or full RLS isolation.
 
-Restart the main server after editing environment values. Sign in at http://127.0.0.1:3000 with your email. Open the fresh email link in the **same browser** that requested it. The developer can continue authenticated tests once you are signed in; no database password or elevated Supabase key is required by the application.
+Restart the main server after editing environment values. Sign in at http://127.0.0.1:3000 with your email. Open the fresh email link in the **same browser** that requested it. If your email normally opens links in another browser, **right-click the unopened link → Copy link address**, then paste it into the original sign-in browser. Do not click it first: Supabase links are single-use, and reopening a consumed verification link returns `otp_expired`. If you already clicked it elsewhere, request one fresh link and use only that latest email. The developer can continue authenticated tests once you are signed in; no database password or elevated Supabase key is required by the application.
 
 Live application checklist:
 

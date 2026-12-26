@@ -24,3 +24,7 @@ Found and fixed: tiny diagnostic budgets were exhausted before visible output; J
 - `npm run test:e2e`: isolated synthetic server at port 3100.
 
 No claim is made here that authenticated hosted end-to-end verification is complete. Update this report after browser sign-in and actual persistence checks.
+
+## First sign-in retry
+
+The first browser attempt returned Supabase `otp_expired`. The user confirmed they clicked the email verification link before copying it into the in-app browser. This reuses the single-use verification link; it is not evidence of invalid API keys or a migration failure. Request a fresh link once and copy it without opening it first, preserving the original browser’s PKCE verifier cookie. Authenticated persistence remains pending until a successful sign-in.
