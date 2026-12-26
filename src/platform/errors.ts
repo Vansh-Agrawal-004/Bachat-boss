@@ -7,6 +7,16 @@ export class AppError extends Error {
     super(message);
   }
 }
+export class RetryableError extends AppError {
+  constructor(
+    code: string,
+    message: string,
+    status: number,
+    public retryAfterSeconds: number,
+  ) {
+    super(code, message, status);
+  }
+}
 export const ensure = (
   condition: unknown,
   code: string,

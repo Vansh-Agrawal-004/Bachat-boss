@@ -74,3 +74,13 @@ The standard `npm run test:e2e` suite uses its own synthetic server at port 3100
 `npm run test:live:sarvam` loads the local keys and explicitly opts into three live adapter tests: English coach, Hindi coach and synthetic speech round-trip. Each coach test requires `source=sarvam`, so fallback responses cannot count as success. The regular suite skips these cases. This command consumes a small amount of credit and does not touch Supabase workspace records.
 
 The chat adapter uses the V2 `reasoning_effort=none` setting and strict JSON Schema; JSON object mode alone does not enforce a reply field. The setup checker validates a structured response and uses a sufficient output budget.
+
+### Sign-in cooldowns and retry errors
+
+The app allows three sign-in requests per normalized email per 10-minute window and at least 60 seconds between sends. A rejected request does not extend its existing window or consume a different quota. HTTP 429 responses include `Retry-After` and a JSON `retryAfterSeconds` value.
+
+- `SIGN_IN_APP_LIMIT`: the app's three-per-ten-minute limit; countdown is the remaining local window.
+- `SIGN_IN_COOLDOWN`: a recent request; check the latest email and wait at least 60 seconds.
+- `SIGN_IN_PROVIDER_LIMIT`: Supabase refused another email or a provider cooldown is still active. If Supabase supplies a delay, the app uses it. If it supplies no reset time, this release conservatively pauses for up to one hour because the default sender permits two emails per hour. That conservative pause is not a claim to know Supabase's exact quota reset.
+
+The login button shows a countdown, retains the deadline across refreshes/tabs on the same origin, and never automatically sends an email when it expires. A failed resend clears stale success text. Cooldowns restrict requesting new emails; they do not prevent using the latest still-valid, unused link. Repeated clicks, changing browser origins or restarting the server are not a fix for Supabase's provider quota. For ongoing multi-user use, configure a proper SMTP sender.

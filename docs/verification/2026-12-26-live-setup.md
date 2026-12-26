@@ -28,3 +28,9 @@ No claim is made here that authenticated hosted end-to-end verification is compl
 ## First sign-in retry
 
 The first browser attempt returned Supabase `otp_expired`. The user confirmed they clicked the email verification link before copying it into the in-app browser. This reuses the single-use verification link; it is not evidence of invalid API keys or a migration failure. Request a fresh link once and copy it without opening it first, preserving the original browser’s PKCE verifier cookie. Authenticated persistence remains pending until a successful sign-in.
+
+## Sign-in rate-limit UX correction
+
+The user-reported “Take a short pause and try again” message originates from the application's local limiter. Its sign-in window was three requests per 10 minutes, but the response did not disclose the remaining wait and the UI allowed more resends. Preserve that abuse limit, add a 60-second resend guard, structured Retry-After metadata, distinct Supabase-limit errors, and a refresh-persistent countdown. When the provider does not supply a reset, a one-hour backoff is conservative, not a measured provider deadline. Failed sends no longer display an old success message.
+
+Verification uses fake clocks, mocked Supabase responses and isolated browser routes; no additional real sign-in emails were requested during this fix. These tests do not prove a live email was delivered or the user has signed in. Authenticated persistence verification remains pending.

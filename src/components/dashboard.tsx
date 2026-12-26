@@ -1,4 +1,5 @@
 "use client";
+import { LoginPanel } from "./login-panel";
 
 import Link from "next/link";
 import { Mascot } from "./mascot";
@@ -25,7 +26,6 @@ import {
 } from "lucide-react";
 
 import type { View } from "./contracts";
-import { api } from "./api";
 import { useDashboard } from "./use-dashboard";
 import { QuestDialog } from "./quest-dialog";
 import { EvidenceDialog } from "./evidence-dialog";
@@ -58,13 +58,8 @@ export function Dashboard() {
     setPreview,
     setCsv,
     setEvidence,
-    email,
-    setEmail,
-    sent,
-    setSent,
     mobile,
     setMobile,
-    run,
     loadSample,
     accept,
     xp,
@@ -197,39 +192,7 @@ export function Dashboard() {
               Getting your workspace ready…
             </div>
           ) : signedOut ? (
-            <section className="login panel">
-              <span className="eyebrow">YOUR PRIVATE MONEY SPACE</span>
-              <h1>Welcome to Bachat Boss.</h1>
-              <p>Sign in with a secure email link to get started.</p>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void run(async () => {
-                    await api("auth/login", "POST", { email });
-                    setSent(true);
-                  });
-                }}
-              >
-                <label>
-                  Email address
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
-                  />
-                </label>
-                <button className="primary" disabled={busy}>
-                  Send sign-in link
-                </button>
-              </form>
-              {sent && (
-                <p className="positive">
-                  Check your email for the sign-in link.
-                </p>
-              )}
-            </section>
+            <LoginPanel onStart={() => setError("")} />
           ) : (
             <>
               <section className="page-heading">

@@ -5,7 +5,8 @@ import { assertSameOrigin } from "@/platform/auth/origin";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { context, mode, authClient } from "@/platform/auth/context";
-import { AppError } from "@/platform/errors";
+import { AppError, RetryableError } from "@/platform/errors";
+import { requestEmailSignIn } from "@/platform/auth/sign-in";
 import { log } from "@/platform/telemetry/log";
 import { rateLimit } from "@/platform/telemetry/rate-limit";
 import { summarize } from "@/modules/money/domain/money";
@@ -53,23 +54,20 @@ async function execute(
       );
     if (route === "auth/login" && request.method === "POST") {
       const { email } = z
-        .object({ email: z.email().max(254) })
+        .object({
+          email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+        })
         .parse(await body(request, 1000));
-      rateLimit(`login:${email}`, 3, 600_000);
       const client = await authClient();
-      const { error } = await client.auth.signInWithOtp({
+      const result = await requestEmailSignIn(
+        client.auth,
         email,
-        options: {
-          emailRedirectTo: `${assertSameOrigin(request.headers.get("origin"), request.headers.get("host"))}/auth/callback`,
-        },
-      });
-      if (error)
-        throw new AppError(
-          "LOGIN_UNAVAILABLE",
-          "Could not send a sign-in link. Please try again.",
-          503,
-        );
-      return NextResponse.json({ sent: true });
+        assertSameOrigin(
+          request.headers.get("origin"),
+          request.headers.get("host"),
+        ),
+      );
+      return NextResponse.json(result);
     }
     const ctx = await context(requestId);
     rateLimit(`requests:${ctx.userId}`, 120);
@@ -260,10 +258,25 @@ async function execute(
       durationMs: Date.now() - started,
     });
     return NextResponse.json(
-      { error: { code: appError.code, message: appError.message, requestId } },
+      {
+        error: {
+          code: appError.code,
+          message: appError.message,
+          requestId,
+          ...(appError instanceof RetryableError
+            ? { retryAfterSeconds: appError.retryAfterSeconds }
+            : {}),
+        },
+      },
       {
         status: appError.status,
-        headers: { "Cache-Control": "no-store", "X-Request-ID": requestId },
+        headers: {
+          "Cache-Control": "no-store",
+          "X-Request-ID": requestId,
+          ...(appError instanceof RetryableError
+            ? { "Retry-After": String(appError.retryAfterSeconds) }
+            : {}),
+        },
       },
     );
   }

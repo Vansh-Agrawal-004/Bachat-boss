@@ -1,3 +1,13 @@
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public code: string,
+    public status: number,
+    public retryAfterSeconds: number | null,
+  ) {
+    super(message);
+  }
+}
 export async function api<T>(
   path: string,
   method = "GET",
@@ -10,8 +20,16 @@ export async function api<T>(
   });
   const result = await response.json();
   if (!response.ok)
-    throw new Error(
+    throw new ApiError(
       `${result.error?.message ?? "Request failed."}${result.error?.requestId ? ` (ref ${result.error.requestId.slice(0, 8)})` : ""}`,
+      result.error?.code ?? "REQUEST_FAILED",
+      response.status,
+      Number.isFinite(result.error?.retryAfterSeconds)
+        ? result.error.retryAfterSeconds
+        : response.headers.has("Retry-After") &&
+            Number.isFinite(Number(response.headers.get("Retry-After")))
+          ? Number(response.headers.get("Retry-After"))
+          : null,
     );
   return result;
 }

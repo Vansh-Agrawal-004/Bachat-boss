@@ -33,9 +33,7 @@ export function useDashboard() {
     ),
     [amount, setAmount] = useState(""),
     [confirmed, setConfirmed] = useState(false);
-  const [email, setEmail] = useState(""),
-    [sent, setSent] = useState(false),
-    [query, setQuery] = useState(""),
+  const [query, setQuery] = useState(""),
     [mobile, setMobile] = useState(false);
   const [messages, setMessages] = useState<Chat[]>([
       {
@@ -314,10 +312,6 @@ export function useDashboard() {
     setAmount,
     confirmed,
     setConfirmed,
-    email,
-    setEmail,
-    sent,
-    setSent,
     query,
     setQuery,
     mobile,
