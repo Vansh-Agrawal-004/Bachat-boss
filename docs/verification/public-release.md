@@ -24,7 +24,7 @@ The separate attempt to configure service credentials through CLI arguments was 
 1. Owner signs in to Vercel; deploy and record the production URL here.
 2. Verify the public URL without host authentication, including sample import/quest/reload/reset and mobile layout.
 3. For private accounts on the public link, configure hosting secrets, exact origin/callback and custom Supabase SMTP. The sample playground needs none of these credentials.
-4. The separate Checkpoint 2 live Sarvam recording is now in `docs/demo/checkpoint-2-sarvam-live.mp4`, with its verification report. A longer final demo and viewer-friendly video hosting remain separate tasks.
+4. The separate Checkpoint 2 live Sarvam recording is now in `docs/demo/checkpoint-2-sarvam-demo-v2.mp4`, with its verification report. A longer final demo and viewer-friendly video hosting remain separate tasks.
 5. Owner supplies registered identity privately and checks Discord for the actual final form. No organizer form or social post has been sent.
 
 Deployment steps: [Vercel runbook](../runbooks/vercel-release.md).

@@ -4,7 +4,7 @@ Main track: **Save More Money**. GitHub: https://github.com/Vansh-Agrawal-004/Ba
 
 ## Checkpoint 2
 
-For the separate December 26, 11:59 PM IST checkpoint, use [the exact form answers](checkpoint-2.md) and [15-second live Sarvam recording](../demo/checkpoint-2-sarvam-live.mp4). This checkpoint asks for a working Sarvam integration and recording; the supplied form does not require public hosting. Do not substitute the playground fallback clip for live-model evidence.
+For the separate December 26, 11:59 PM IST checkpoint, use [the exact form answers](checkpoint-2.md) and [15-second live Sarvam recording](../demo/checkpoint-2-sarvam-demo-v2.mp4). This checkpoint asks for a working Sarvam integration and recording; the supplied form does not require public hosting. Do not substitute the playground fallback clip for live-model evidence.
 
 ## Submission status
 

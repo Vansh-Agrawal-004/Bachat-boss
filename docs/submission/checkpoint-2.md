@@ -40,9 +40,9 @@ Our Next.js backend sends the user's question and a minimal spending summary to 
 
 ## Link to your 15-second recording of it working
 
-https://raw.githubusercontent.com/Vansh-Agrawal-004/Bachat-boss/main/docs/demo/checkpoint-2-sarvam-live.mp4
+https://raw.githubusercontent.com/Vansh-Agrawal-004/Bachat-boss/main/docs/demo/checkpoint-2-sarvam-demo-v2.mp4
 
-A 15-second recording of a real Sarvam 105B call in the local Bachat Boss UI with synthetic transactions. No screenshots are substituted. This is distinct from `bachat-boss-playground.mp4`, which demonstrates built-in guidance.
+A 15-second edited screen recording of real Sarvam 105B chat and Bulbul playback in the local Bachat Boss UI, followed by a quest review. It uses synthetic transactions, closer views and editorial step captions. The displayed provider output is genuine. No screenshots are substituted. This is distinct from `bachat-boss-playground.mp4`, which demonstrates built-in guidance.
 
 ## Extra links, only if requested
 
