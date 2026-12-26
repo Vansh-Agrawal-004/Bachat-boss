@@ -13,7 +13,8 @@ export const formatMoney = (paise: number) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
-    maximumFractionDigits: 0,
+    maximumFractionDigits: 2,
+    minimumFractionDigits: 0,
   }).format(paise / 100);
 export function summarize(transactions: Transaction[]) {
   let incomePaise = 0,
