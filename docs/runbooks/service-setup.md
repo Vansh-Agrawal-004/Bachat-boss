@@ -10,15 +10,12 @@ Use **http://127.0.0.1:3000** consistently while setting up. Localhost and 127.0
 4. Open **Settings → API Keys**. Copy the **publishable** key beginning `sb_publishable_` into `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Do not use a secret or service-role key.
 5. Open **SQL Editor → New query**, paste the entire contents of `supabase/migrations/202612260001_workspace.sql`, and run it once in this dedicated project. It creates the tables, ownership policies and persistence functions. On an existing project where it has already been applied, do not rerun it; tell the developer instead.
 6. Open **Authentication → URL Configuration**. Set **Site URL** to `http://127.0.0.1:3000`. Add `http://127.0.0.1:3000/auth/callback` to **Redirect URLs**, then save.
-7. Under **Authentication → Sign In / Providers → Email**, confirm email sign-in is enabled. Under **Authentication → Email → Templates**, update the sign-in link in **both Magic link / OTP and Confirm sign up** templates to the HTML below. The app accepts this token-hash callback as recommended for server-rendered authentication. Built-in email delivery may restrict recipients/rate; start with the email associated with your Supabase account. If delivery is restricted, configure a supported SMTP provider rather than disabling authentication checks.
+7. Under **Authentication → Sign In / Providers → Email**, confirm email sign-in is enabled. **Keep the default email templates.** If the dashboard says “Set up custom SMTP to edit templates”, skip template editing; custom SMTP is not required just to test with default emails. The default confirmation link works with the SDK’s PKCE flow and the app’s `?code=...` callback, provided it is opened in the same browser that requested it.
+8. Start with the email associated with your Supabase account. Built-in email delivery restricts recipients and rate; if delivery is blocked, report that error so we can determine whether custom SMTP is needed for your intended recipient. Keep authentication checks enabled.
 
-```html
-<a href="{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email"
-  >Sign in to Bachat Boss</a
->
-```
+Optional later: with custom SMTP, templates can use a token-hash link to `/auth/callback?token_hash={{ .TokenHash }}&type=email`. The app supports that form too, but it is not a prerequisite for this local setup.
 
-Sources: https://supabase.com/docs/guides/getting-started/api-keys and https://supabase.com/docs/guides/auth/redirect-urls
+Sources: https://supabase.com/docs/guides/getting-started/api-keys and https://supabase.com/docs/guides/auth/redirect-urls; default-link PKCE support: https://supabase.com/docs/reference/javascript/auth-signinwithotp and https://supabase.com/docs/guides/auth/sessions/pkce-flow
 
 ## 2. Sarvam key
 
