@@ -50,11 +50,9 @@ describe("email sign-in policy", () => {
     vi.setSystemTime(1000000);
     const email = `${crypto.randomUUID()}@example.com`;
     const auth = {
-      signInWithOtp: vi
-        .fn()
-        .mockResolvedValue({
-          error: { status: 429, message: "Request this after 120 seconds." },
-        }),
+      signInWithOtp: vi.fn().mockResolvedValue({
+        error: { status: 429, message: "Request this after 120 seconds." },
+      }),
     };
     await expect(
       requestEmailSignIn(auth, email, "http://127.0.0.1:3000"),
