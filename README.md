@@ -10,6 +10,10 @@ Import transactions, understand spending, choose a small quest, and collect XP f
 
 A no-sign-in synthetic playground is available at `/demo`. Its progress stays in the visitor's browser tab, and its coach is explicitly built-in guidance. Signed-in accounts use Supabase and live Sarvam. See [release status](docs/verification/public-release.md) for the verified public URL and [submission kit](docs/submission/README.md) for the brief and walkthrough.
 
+### Video walkthrough
+
+[Watch the Bachat Boss walkthrough](https://drive.google.com/file/d/1Jb5_WNH5nFh_aSzQXUsmdwN7EbswPJUj/view?usp=drivesdk) — sample transaction import, a subscription review quest, and the Sarvam Money Coach in English and Hindi.
+
 ## Run locally
 
 Requires Node.js 24.x and npm. No external credentials are needed for the synthetic demo.
