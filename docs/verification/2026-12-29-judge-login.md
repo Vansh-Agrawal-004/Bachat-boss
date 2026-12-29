@@ -22,8 +22,8 @@ No password-bearing traces, screenshots or raw Playwright errors are recorded. H
 
 ## Not yet verified
 
-No Production URL or completed private judge-test configuration has been supplied. The real judge account password session, deployed database behavior, deployed Sarvam routes and SMTP delivery have therefore **not** passed hosted checks yet. Local judge browser tests mock only the auth boundary and cannot establish a real Supabase login.
+The Production URL is now https://bachat-boss-theta.vercel.app. Public preflight passed for the synthetic playground, but the deployed configuration still reports demo mode with Sarvam and judge login disabled. The private judge-test email and password have not been supplied. The real judge account password session, deployed database behavior, deployed Sarvam routes and SMTP delivery have therefore **not** passed hosted checks yet. Local judge browser tests mock only the auth boundary and cannot establish a real Supabase login.
 
-Vercel import currently needs the owner to install/authorize the official GitHub integration for this repository. SMTP inbox receipt and opening of one ordinary sign-in link must be confirmed after the canonical production origin and callback are configured. No automatic email requests were sent during this release work.
+Vercel import is complete; Production environment configuration remains pending. SMTP inbox receipt and opening of one ordinary sign-in link must be confirmed after the canonical production origin and callback are configured. No automatic email requests were sent during this release work.
 
 Owner instructions: [Full app launch](../runbooks/full-app-launch.md).

@@ -1,14 +1,20 @@
 # Public release status — December 29, 2026
 
-**Not deployed yet. No verified public URL is available.**
+Public URL: https://bachat-boss-theta.vercel.app
 
-The credential-free public playground is implemented and its automated browser journey passed locally. An accountless Vercel deployment was attempted from a clean directory without environment files; Vercel returned HTTP 403 / `login_required`. An authenticated owner Vercel account is required to continue. No hosting project or public URL was returned.
+**Public deployment is reachable; full-app configuration is pending.** The deployed API currently reports `mode: demo`, `aiConnected: false` and `judgeLoginEnabled: false`. This is not yet a verified release of the Supabase/live-Sarvam app.
 
-The separate attempt to configure service credentials through CLI arguments was rejected by automatic approval review before execution. No credentials were transferred by that attempted action. Use the authenticated dashboard secret flow described in the runbook instead.
+## Public preflight passed
+
+An isolated, signed-out Chromium session verified HTTP 200 at the public root, the `/demo` sample import, quest completion, 30 XP after reload, and mobile width. Requests for `.env.local` returned 404. The anonymous root-mode export returned an empty synthetic demo workspace (zero transactions), consistent with the configured demo mode; it was not a Supabase account export. In the full production configuration, unauthenticated workspace exports must return 401.
+
+The public browser playground stores synthetic progress in the visitor's tab. The root's process-memory demo is not appropriate for Vercel serverless persistence; set `APP_MODE=supabase` before evaluating real accounts.
+
+The earlier accountless deployment attempt failed with 403/login required. The owner has since deployed through Vercel. No service credentials were transferred through the previously rejected CLI-argument action.
 
 ## Judge login release
 
-The full-app code now includes a dedicated Supabase password login restricted by `JUDGE_LOGIN_EMAIL`, server-enforced synthetic imports for the shared account, and browser-local logout. Follow [the full launch instructions](../runbooks/full-app-launch.md). Local tests cover these boundaries; real-account hosted verification and owner SMTP inbox confirmation are still pending. No production URL or private judge test file has been provided to the developer yet.
+The full-app code now includes a dedicated Supabase password login restricted by `JUDGE_LOGIN_EMAIL`, server-enforced synthetic imports for the shared account, and browser-local logout. Follow [the full launch instructions](../runbooks/full-app-launch.md). Local tests cover these boundaries; real-account hosted verification and owner SMTP inbox confirmation are still pending. The Production URL has been supplied and added to the gitignored private test file. Its judge email and password fields are still blank.
 
 ## Ready
 
@@ -25,10 +31,10 @@ The full-app code now includes a dedicated Supabase password login restricted by
 
 ## Must finish
 
-1. Owner signs in to Vercel; deploy and record the production URL here.
-2. Verify the public URL without host authentication, including sample import/quest/reload/reset and mobile layout.
-3. For private accounts on the public link, configure hosting secrets, exact origin/callback and custom Supabase SMTP. The sample playground needs none of these credentials.
-4. The separate Checkpoint 2 live Sarvam recording is now in `docs/demo/checkpoint-2-sarvam-demo-v2.mp4`, with its verification report. A longer final demo and viewer-friendly video hosting remain separate tasks.
-5. Owner supplies registered identity privately and checks Discord for the actual final form. No organizer form or social post has been sent.
+1. In Vercel Production settings, configure `APP_MODE=supabase`, `PUBLIC_PLAYGROUND_ONLY=0`, the existing Supabase publishable configuration, `SARVAM_API_KEY`, `JUDGE_LOGIN_EMAIL`, and `APP_ORIGIN=https://bachat-boss-theta.vercel.app`.
+2. Set the matching Supabase Site URL and exact `https://bachat-boss-theta.vercel.app/auth/callback`, and complete custom SMTP setup. Redeploy after changing environment variables.
+3. Supply the dedicated judge credentials in local `.env.judge.local` (never in chat or GitHub), then run the opt-in hosted checks. Real hosted password authentication, Supabase persistence and live Sarvam have not been tested yet.
+4. Confirm one ordinary email link arrives and opens correctly after SMTP/callback setup.
+5. Update the final submission with verified app access and a final video. The existing Checkpoint 2 live recording is `docs/demo/checkpoint-2-sarvam-demo-v2.mp4`.
 
-Deployment steps: [Vercel runbook](../runbooks/vercel-release.md).
+Deployment steps: [Full app launch](../runbooks/full-app-launch.md).
