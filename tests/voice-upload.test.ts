@@ -14,13 +14,11 @@ it.each([
     vi.stubEnv("SARVAM_API_KEY", "synthetic-test-key");
     vi.stubEnv("SARVAM_STT_MODEL", "saaras:v4");
     const bytes = new Uint8Array([1, 2, 3, 4]);
-    const fetch = vi
-      .fn()
-      .mockResolvedValue(
-        new Response(JSON.stringify({ transcript: "Synthetic speech" }), {
-          status: 200,
-        }),
-      );
+    const fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ transcript: "Synthetic speech" }), {
+        status: 200,
+      }),
+    );
     vi.stubGlobal("fetch", fetch);
     expect(await transcribe(new File([bytes], name, { type }))).toBe(
       "Synthetic speech",

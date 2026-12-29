@@ -97,6 +97,8 @@ Separately, request **one** ordinary email-link login using an external address 
 
 The old owner workspace remains untouched. Existing embedded PostgreSQL tests verify RLS; hosted testing with only one judge identity is not a second real-user isolation test. A shared gateway limiter is needed beyond the app's supplemental process-local limits for broad public AI traffic.
 
+The optional `npm run test:hosted:microphone` journey uses `tests/fixtures/synthetic-voice.wav` with Chromium's fake audio device to exercise Record → Stop → reviewable transcript on the hosted app. It opens no hardware microphone and does not change financial/game records.
+
 ## Completion
 
 Only after successful hosted checks: update the release status, README and final submission with the verified URL and private judge credentials. Do not call the deployment verified merely because Vercel reports a successful build.

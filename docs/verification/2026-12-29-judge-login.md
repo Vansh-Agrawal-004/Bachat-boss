@@ -20,10 +20,6 @@ The authenticated context classifies the dedicated identity as a judge. Both UI 
 
 No password-bearing traces, screenshots or raw Playwright errors are recorded. Hosted result summaries are written under ignored `.deployment/`. No owner workspace or administrator credential is used.
 
-## Not yet verified
+## Hosted follow-up
 
-The Production URL is now https://bachat-boss-theta.vercel.app. Public preflight passed for the synthetic playground, but the deployed configuration still reports demo mode with Sarvam and judge login disabled. The private judge-test email and password have not been supplied. The real judge account password session, deployed database behavior, deployed Sarvam routes and SMTP delivery have therefore **not** passed hosted checks yet. Local judge browser tests mock only the auth boundary and cannot establish a real Supabase login.
-
-Vercel import is complete; Production environment configuration remains pending. SMTP inbox receipt and opening of one ordinary sign-in link must be confirmed after the canonical production origin and callback are configured. No automatic email requests were sent during this release work.
-
-Owner instructions: [Full app launch](../runbooks/full-app-launch.md).
+The owner completed Production setup and supplied the dedicated test credentials privately. Real hosted authentication, persistence, quests, live Sarvam and logout subsequently passed. A browser recording MIME issue was also fixed and retested. See the [hosted end-to-end report](2026-12-29-hosted-e2e.md) for results and remaining SMTP inbox confirmation.

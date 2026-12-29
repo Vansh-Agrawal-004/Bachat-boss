@@ -2,6 +2,8 @@
 
 Main track: **Save More Money**. GitHub: https://github.com/Vansh-Agrawal-004/Bachat-boss
 
+Live app: https://bachat-boss-theta.vercel.app. Dedicated judge access and application flows passed [hosted verification](../verification/2026-12-29-hosted-e2e.md); share the judge email/password only in the submission's private test-account fields. Ordinary SMTP inbox confirmation remains separate.
+
 ## Checkpoint 2
 
 For the separate December 26, 11:59 PM IST checkpoint, use [the exact form answers](checkpoint-2.md) and [15-second live Sarvam recording](../demo/checkpoint-2-sarvam-demo-v2.mp4). This checkpoint asks for a working Sarvam integration and recording; the supplied form does not require public hosting. Do not substitute the playground fallback clip for live-model evidence.
