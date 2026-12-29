@@ -102,7 +102,10 @@ export async function generateReply(
 }
 export async function transcribe(file: File) {
   const form = new FormData();
-  form.set("file", file);
+  // Browser recorders attach codec parameters; Sarvam validates the bare MIME type.
+  // Preserve the bytes and name, changing only the multipart part's Content-Type.
+  const mimeType = file.type.split(";", 1)[0].trim();
+  form.set("file", new File([file], file.name, { type: mimeType }));
   form.set("model", process.env.SARVAM_STT_MODEL ?? "saaras:v4");
   form.set("mode", "transcribe");
   return z

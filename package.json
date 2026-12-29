@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "setup:check": "node --env-file-if-exists=.env.local scripts/check-setup.mjs",
     "test:live:sarvam": "node --env-file=.env.local scripts/run-live-sarvam.mjs",
-    "test:hosted": "node --env-file-if-exists=.env.judge.local scripts/verify-hosted.mjs"
+    "test:hosted": "node --env-file-if-exists=.env.judge.local scripts/verify-hosted.mjs",
+    "test:hosted:microphone": "node --env-file-if-exists=.env.judge.local scripts/verify-hosted-microphone.mjs"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.0",

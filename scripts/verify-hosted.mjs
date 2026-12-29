@@ -3,6 +3,7 @@ import { chromium } from "@playwright/test";
 import { mkdir, stat, writeFile } from "node:fs/promises";
 let phase = "configuration";
 let browser;
+let verifiedOrigin;
 const checks = [];
 const check = (condition, label) => {
   if (!condition) throw new Error(label);
@@ -39,6 +40,7 @@ try {
     if (error.code !== "ENOENT") throw error;
   }
   const origin = target.origin;
+  verifiedOrigin = origin;
   browser = await chromium.launch();
   const makeContext = () =>
     browser.newContext({ viewport: { width: 1440, height: 1000 } });
@@ -74,6 +76,25 @@ try {
   check(
     (await publicContext.request.get(`${origin}/.env.local`)).status() === 404,
     "Environment files are not served",
+  );
+  phase = "same-origin production configuration";
+  const originProbe = await mutate(publicContext, "auth/judge", {});
+  const originResult = await originProbe.json();
+  check(
+    originProbe.status() === 400 && originResult.error?.code === "VALIDATION",
+    "Judge endpoint accepts the canonical production origin before credential entry",
+  );
+  const crossOriginProbe = await publicContext.request.post(
+    `${origin}/api/auth/judge`,
+    {
+      headers: { Origin: "https://unrelated.example" },
+      data: {},
+      timeout: 60_000,
+    },
+  );
+  check(
+    crossOriginProbe.status() === 403,
+    "Judge endpoint rejects unrelated browser origins",
   );
   const publicPage = await publicContext.newPage();
   await publicPage.goto(`${origin}/demo`);
@@ -363,6 +384,26 @@ try {
     `PASS  ${checks.length} hosted checks; clean sample left for judging. SMTP inbox confirmation remains a separate check.`,
   );
 } catch {
+  try {
+    await mkdir(".deployment", { recursive: true });
+    await writeFile(
+      ".deployment/hosted-results.json",
+      JSON.stringify(
+        {
+          status: "failed",
+          verifiedAt: new Date().toISOString(),
+          origin: verifiedOrigin,
+          phase,
+          checksCompleted: checks,
+        },
+        null,
+        2,
+      ),
+      { mode: 0o600 },
+    );
+  } catch {
+    /* Do not risk exposing a credential-bearing raw error while writing diagnostics. */
+  }
   // Playwright errors can echo fill() arguments. Never print the raw error or stack.
   console.error(
     `FAIL  ${phase}. Credentials and raw browser errors were withheld. Check the launch runbook and deployed logs.`,
