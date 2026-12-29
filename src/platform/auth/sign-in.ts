@@ -66,7 +66,7 @@ export async function requestEmailSignIn(
         "SIGN_IN_PROVIDER_LIMIT",
         supplied !== null
           ? "Supabase is limiting email requests. Wait for the countdown before requesting another link."
-          : "Supabase has limited sign-in emails. Its default sender allows two emails per hour; allow up to one hour for that limit to reset. Check your latest unused email link in the meantime.",
+          : "Email delivery is temporarily rate-limited. The provider did not report an exact reset time; wait for the countdown or use your latest unused sign-in link.",
         429,
         seconds,
       );

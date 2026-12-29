@@ -193,8 +193,9 @@ export function ImportDialog({
                 <div className="privacy-note">
                   <ShieldCheck size={18} />
                   <p>
-                    The demo accepts synthetic sample data only. Connect
-                    Supabase in the deployment to enable private CSV imports.
+                    {data?.mode === "judge"
+                      ? "This shared judge workspace accepts the included sample only. Sign in with your own account for personal CSV imports."
+                      : "The demo accepts synthetic sample data only. Connect Supabase in the deployment to enable private CSV imports."}
                   </p>
                 </div>
               )}

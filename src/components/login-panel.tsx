@@ -1,4 +1,5 @@
 "use client";
+import { JudgeLoginPanel } from "./judge-login-panel";
 import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { api, ApiError } from "./api";
@@ -9,7 +10,15 @@ import {
   storeSignInCooldown,
   subscribeCooldown,
 } from "./sign-in-cooldown";
-export function LoginPanel({ onStart }: { onStart: () => void }) {
+export function LoginPanel({
+  onStart,
+  onSignedIn,
+  judgeLoginEnabled = false,
+}: {
+  onStart: () => void;
+  onSignedIn: () => Promise<void>;
+  judgeLoginEnabled?: boolean;
+}) {
   const [email, setEmail] = useState(""),
     [sent, setSent] = useState(false),
     [busy, setBusy] = useState(false),
@@ -58,6 +67,9 @@ export function LoginPanel({ onStart }: { onStart: () => void }) {
         No sign-in needed. Synthetic data, browser-only progress and built-in
         coach guidance. Sign in below for private CSV imports and live Sarvam.
       </p>
+      {judgeLoginEnabled && (
+        <JudgeLoginPanel onSignedIn={onSignedIn} onStart={onStart} />
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();

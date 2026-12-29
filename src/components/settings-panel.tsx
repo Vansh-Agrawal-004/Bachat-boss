@@ -18,11 +18,13 @@ export function SettingsPanel({
             <ShieldCheck size={26} />
             <h2>Your data, your call.</h2>
             <p>
-              {data?.mode === "playground"
-                ? "This sample playground uses synthetic data only. Progress stays in this browser tab until you clear it or close the tab. It is separate from signed-in workspaces."
-                : data?.mode === "demo"
-                  ? "This is a synthetic-only, temporary demo. Your sample workspace is isolated by a browser cookie and resets when the server restarts."
-                  : "Your workspace is linked to your signed-in account. Financial records are protected by database ownership policies."}
+              {data?.mode === "judge"
+                ? "This is a shared judge account using synthetic data only. Its progress is visible to anyone with the judge credentials. Use your personal account for private financial records."
+                : data?.mode === "playground"
+                  ? "This sample playground uses synthetic data only. Progress stays in this browser tab until you clear it or close the tab. It is separate from signed-in workspaces."
+                  : data?.mode === "demo"
+                    ? "This is a synthetic-only, temporary demo. Your sample workspace is isolated by a browser cookie and resets when the server restarts."
+                    : "Your workspace is linked to your signed-in account. Financial records are protected by database ownership policies."}
             </p>
             <button
               className="outline-button"
@@ -78,7 +80,7 @@ export function SettingsPanel({
               Full portfolio aggregation, bank connections, scheduled reminders
               and investment recommendations are outside this release.
             </p>
-            {data?.mode === "supabase" && (
+            {["supabase", "judge"].includes(data?.mode ?? "") && (
               <button
                 className="outline-button"
                 onClick={() =>

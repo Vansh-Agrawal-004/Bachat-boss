@@ -12,6 +12,7 @@ import type { Mapping } from "@/modules/imports/application/parse-csv";
 import type { View, Overview, Chat } from "./contracts";
 import { api } from "./api";
 export function useDashboard() {
+  const [judgeLoginEnabled, setJudgeLoginEnabled] = useState(false);
   const [appMode, setAppMode] = useState<"demo" | "supabase" | null>(null);
   const [view, setView] = useState<View>("Overview"),
     [data, setData] = useState<Overview | null>(null),
@@ -72,9 +73,12 @@ export function useDashboard() {
   }, []);
   useEffect(() => {
     let active = true;
-    api<{ mode: "demo" | "supabase" }>("config")
+    api<{ mode: "demo" | "supabase"; judgeLoginEnabled?: boolean }>("config")
       .then((config) => {
-        if (active) setAppMode(config.mode);
+        if (active) {
+          setAppMode(config.mode);
+          setJudgeLoginEnabled(Boolean(config.judgeLoginEnabled));
+        }
       })
       .catch(() => {
         /* overview reports configuration failures */
@@ -275,6 +279,7 @@ export function useDashboard() {
   }
 
   return {
+    judgeLoginEnabled,
     appMode,
     view,
     setView,

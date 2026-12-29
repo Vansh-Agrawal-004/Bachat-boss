@@ -6,6 +6,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { context, mode, authClient } from "@/platform/auth/context";
 import { AppError, RetryableError } from "@/platform/errors";
+import { signInJudge } from "@/platform/auth/judge-sign-in";
 import { requestEmailSignIn } from "@/platform/auth/sign-in";
 import { log } from "@/platform/telemetry/log";
 import { rateLimit } from "@/platform/telemetry/rate-limit";
@@ -49,7 +50,14 @@ async function execute(
       );
     if (route === "config" && request.method === "GET")
       return NextResponse.json(
-        { mode: mode(), aiConnected: Boolean(process.env.SARVAM_API_KEY) },
+        {
+          mode: mode(),
+          aiConnected: Boolean(process.env.SARVAM_API_KEY),
+          judgeLoginEnabled:
+            mode() === "supabase" &&
+            Boolean(process.env.JUDGE_LOGIN_EMAIL?.trim()) &&
+            process.env.PUBLIC_PLAYGROUND_ONLY !== "1",
+        },
         { headers: { "Cache-Control": "no-store" } },
       );
     if (route === "demo-sample" && request.method === "GET")
@@ -70,6 +78,25 @@ async function execute(
         "This release is a sample playground. Private accounts are not enabled here.",
         503,
       );
+    if (route === "auth/judge" && request.method === "POST") {
+      if (mode() !== "supabase")
+        throw new AppError(
+          "JUDGE_LOGIN_DISABLED",
+          "Judge sign-in is not enabled.",
+          503,
+        );
+      const input = z
+        .object({
+          email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
+          password: z.string().min(1).max(1024),
+        })
+        .parse(await body(request, 5000));
+      const client = await authClient();
+      return NextResponse.json(
+        await signInJudge(client.auth, input.email, input.password),
+        { headers: { "Cache-Control": "private, no-store" } },
+      );
+    }
     if (route === "auth/login" && request.method === "POST") {
       const { email } = z
         .object({
@@ -94,7 +121,17 @@ async function execute(
       return NextResponse.json({ deleted: true });
     }
     if (route === "auth/logout" && request.method === "POST") {
-      if (!ctx.demo) await (await authClient()).auth.signOut();
+      if (!ctx.demo) {
+        const { error } = await (
+          await authClient()
+        ).auth.signOut({ scope: "local" });
+        if (error)
+          throw new AppError(
+            "LOGOUT_UNAVAILABLE",
+            "Sign-out could not be completed. Please retry.",
+            503,
+          );
+      }
       return NextResponse.json({ signedOut: true });
     }
     const state = await ctx.repository.read();
@@ -107,7 +144,7 @@ async function execute(
         route === "account/export"
           ? state
           : {
-              mode: ctx.demo ? "demo" : "supabase",
+              mode: ctx.judge ? "judge" : ctx.demo ? "demo" : "supabase",
               revision: state.revision,
               summary,
               transactions: state.transactions,
@@ -130,10 +167,10 @@ async function execute(
       const input = z
         .object({ csv: z.string().max(1_000_000), mapping: mappingSchema })
         .parse(await body(request));
-      if (ctx.demo && input.csv !== sampleCsv)
+      if ((ctx.demo || ctx.judge) && input.csv !== sampleCsv)
         throw new AppError(
           "SYNTHETIC_ONLY",
-          "Demo mode accepts the sample CSV only. Connect Supabase for private imports.",
+          "Sample and judge workspaces accept the sample CSV only. Use your own private account for personal imports.",
         );
       try {
         data = previewImport(state, input.csv, input.mapping);

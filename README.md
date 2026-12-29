@@ -39,6 +39,12 @@ Demo mode accepts the included synthetic CSV only. Sessions are isolated by an H
 - Supabase Auth integration, normalized PostgreSQL tables, owner policies and atomic persistence RPCs.
 - Workspace data export/deletion, request IDs, safe structured logs and optional OpenTelemetry.
 
+## Deploy the full app and judge login
+
+Follow [Full app launch: Vercel, SMTP and judge account](docs/runbooks/full-app-launch.md). The judge account is a separate, ordinary Supabase email/password user configured by `JUDGE_LOGIN_EMAIL`. Its shared workspace accepts only the included synthetic sample; live Sarvam and game features remain available. Personal accounts retain email-link sign-in and private CSV imports. Logout ends the current browser session.
+
+The judge password belongs in Supabase Auth and the submission's private credentials field, never in the repository or Vercel environment. Hosted verification is opt-in through `npm run test:hosted -- --reset-judge`, with private credentials in gitignored `.env.judge.local`. It resets only an authenticated workspace explicitly identified as a judge account and leaves a fresh sample for evaluation. A deployed build is not a verified release until those checks pass.
+
 ## Connect real accounts
 
 1. Create a Supabase project and apply `supabase/migrations/202612260001_workspace.sql` in its SQL editor (or through your migration tooling).

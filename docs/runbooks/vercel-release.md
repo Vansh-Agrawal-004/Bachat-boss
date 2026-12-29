@@ -1,5 +1,7 @@
 # Vercel release
 
+For the current full-app release and dedicated judge account, follow [the complete launch instructions](full-app-launch.md).
+
 ## Release modes
 
 - Public playground: `PUBLIC_PLAYGROUND_ONLY=1`, `APP_MODE=supabase`, **no service credentials**. `/` redirects to `/demo`; private endpoints return 503. Only a read-only synthetic preview is exposed. Browser storage survives reloads and is independent of serverless instance lifetimes.

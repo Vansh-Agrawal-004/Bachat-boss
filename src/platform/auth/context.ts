@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
+import { isJudgeEmail } from "./judge-sign-in";
 import { demoRepository } from "@/platform/database/demo";
 import { supabaseRepository } from "@/platform/database/supabase";
 import { AppError } from "@/platform/errors";
@@ -44,6 +45,7 @@ export async function context(requestId: string) {
       requestId,
       userId: data.user.id,
       demo: false,
+      judge: isJudgeEmail(data.user.email),
       repository: supabaseRepository(client),
     };
   }
@@ -63,6 +65,7 @@ export async function context(requestId: string) {
     requestId,
     userId: session,
     demo: true,
+    judge: false,
     repository: demoRepository(session),
   };
 }

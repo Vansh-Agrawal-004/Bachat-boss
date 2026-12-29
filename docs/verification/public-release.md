@@ -1,4 +1,4 @@
-# Public release status — December 26, 2026
+# Public release status — December 29, 2026
 
 **Not deployed yet. No verified public URL is available.**
 
@@ -6,14 +6,18 @@ The credential-free public playground is implemented and its automated browser j
 
 The separate attempt to configure service credentials through CLI arguments was rejected by automatic approval review before execution. No credentials were transferred by that attempted action. Use the authenticated dashboard secret flow described in the runbook instead.
 
+## Judge login release
+
+The full-app code now includes a dedicated Supabase password login restricted by `JUDGE_LOGIN_EMAIL`, server-enforced synthetic imports for the shared account, and browser-local logout. Follow [the full launch instructions](../runbooks/full-app-launch.md). Local tests cover these boundaries; real-account hosted verification and owner SMTP inbox confirmation are still pending. No production URL or private judge test file has been provided to the developer yet.
+
 ## Ready
 
 - Responsive `/demo` sample playground, shared financial/game rules, tab-local persistence, reset and built-in English/Hindi guidance.
 - Private Supabase and Sarvam app already verified locally; see the authenticated report.
 - Vercel framework/region/function configuration, Node 24 engine, secret-file exclusions.
 - Project brief, submission answers, model table, demo narration and unsent outreach drafts.
-- Unit tests: 38 passed; opt-in live cases skipped during ordinary runs.
-- Browser tests: 7 passed, including the new playground journey.
+- Unit tests: 49 passed; opt-in live cases skipped during ordinary runs.
+- Browser tests: 9 passed, including the new playground journey.
 - Typecheck, lint and formatting passed.
 - Optimized credential-free production build passed. Its isolated Chromium smoke verified root redirect, reload persistence, private API denial (503), synthetic endpoint (200), environment-file denial (404), new-tab isolation and mobile width, with no page errors.
 - GitHub repository returned HTTP 200 without authentication.

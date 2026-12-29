@@ -1875,3 +1875,17 @@ td select {
   color: var(--ink);
   background: white;
 }
+
+.judge-login {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--border, #e1e7d8);
+  border-radius: 12px;
+}
+.judge-login summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.judge-login p {
+  font-size: 0.875rem;
+}
