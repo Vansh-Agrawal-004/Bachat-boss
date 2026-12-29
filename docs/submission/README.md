@@ -1,42 +1,36 @@
-# Bachat Boss submission kit
+# Bachat Boss final submission kit
 
-Main track: **Save More Money**. GitHub: https://github.com/Vansh-Agrawal-004/Bachat-boss
+Project: **Bachat Boss**. Main track: **Save More Money**.
 
-Live app: https://bachat-boss-theta.vercel.app. Dedicated judge access and application flows passed [hosted verification](../verification/2026-12-29-hosted-e2e.md); share the judge email/password only in the submission's private test-account fields. Ordinary SMTP inbox confirmation remains separate.
+| Final field       | Public link                                                            |
+| ----------------- | ---------------------------------------------------------------------- |
+| Live app          | https://bachat-boss-theta.vercel.app/                                  |
+| GitHub repository | https://github.com/Vansh-Agrawal-004/Bachat-boss                       |
+| Full demo video   | https://drive.google.com/file/d/1Jb5_WNH5nFh_aSzQXUsmdwN7EbswPJUj/view |
 
-## Checkpoint 2
+## Ready to copy
 
-For the separate December 26, 11:59 PM IST checkpoint, use [the exact form answers](checkpoint-2.md) and [15-second live Sarvam recording](../demo/checkpoint-2-sarvam-demo-v2.mp4). This checkpoint asks for a working Sarvam integration and recording; the supplied form does not require public hosting. Do not substitute the playground fallback clip for live-model evidence.
+- [Final form answers](final-submission.md): problem, solution, description, Sarvam products/models, architecture, validation, links and limitations.
+- [Judge evaluation guide](judge-guide.md): the exact login and walkthrough, without credentials.
+- [Hosted verification](../verification/2026-12-29-hosted-e2e.md): 43 hosted checks plus browser recording, and owner-confirmed email-link sign-in.
+- [Architecture HLD](../architecture/HLD.md), [LLD](../architecture/LLD.md) and the repository README cover design and setup.
 
-## Submission status
+The private local handoff `.submission-private/final-submission.txt` contains the supplied teammate contact details and the dedicated judge credentials. It is gitignored and owner-readable only. Do not upload it or paste its contents into public GitHub issues or README text. The owner will fill their own registered name/email and submit one final form for the team.
 
-This folder contains prepared copy and a judge walkthrough. Publishing the app, sending a leaderboard update, and final submission are separate steps. No form or social post has been sent by the developer.
+## Demo and links
 
-- Public URL and deployment status: [release status](../verification/public-release.md).
-- Copy-ready project answers: [project brief](project-brief.md).
-- [Silent sample walkthrough](../demo/bachat-boss-playground.mp4) (game and built-in guidance only).
-- Recording plan and narration: [demo script](demo-script.md).
-- Progress update, social post and provider feedback drafts: [outreach drafts](outreach-drafts.md).
-- Setup and architecture: repository README and `docs/architecture`.
-- Live Supabase/Sarvam evidence: [authenticated verification](../verification/2026-12-26-authenticated-e2e.md).
+The existing full walkthrough plays while signed out of Google and is 3 minutes 29 seconds. The supplied final guidelines say about two minutes with no hard limit, so this is the selected final recording. English and Hindi coach segments were observed. The checkpoint clips under `docs/demo/` are historical supplements, not the final demo link.
 
-## What the organizer currently asks for
+The repository is public, with README setup steps and the actual model versions. The live production app opens without a Vercel access gate. Judge access was tested using a separate account; private credentials belong only in the organizer's test-account fields. Email-link sign-in was confirmed by the owner after the production redirect settings were corrected.
 
-The public progress form asks for the registered email, name, optional team name (up to four), Discord username, public GitHub URL, optional live URL, optional demo video URL, and Sarvam products used. It is explicitly **not the final submission form**. The final submission instructions will be announced on Discord. The FAQ says the build ends at **12:00 AM IST on December 30, 2026**, so December 29 is the last full build day. Recheck Discord for any intermediate checkpoint.
+## Final action
 
-Sources, checked December 26: [hackathon page](https://www.sarvam.ai/year-end-hackathon), [FAQ](https://www.sarvam.ai/year-end-hackathon/faq).
+Copy the answers into the organizer's **final submission form**, fill the owner's registered identity, include both human members, and paste the judge credentials into private test-account fields. Submit only once per team and retain confirmation. The public leaderboard update form is not the final submission form. No organizer form, feedback or social post has been sent by the developer.
 
-## Owner details still needed
+## Nonblocking maintenance note
 
-Use the exact email registered on Luma, your registered name, Discord username and any eligible teammates. Do not put private email addresses or credentials in this public repository. AI development assistance is not an additional human teammate; describe development assistance honestly if the submission asks.
+Main CI and Vercel passed. The separate Supabase Preview integration reports a duplicate baseline table because the original schema was applied manually. Its migration history needs owner-admin reconciliation; the working production app does not need a schema reset. See [migration history repair](../runbooks/migration-history-repair.md). The available dashboard session was not authenticated for that administrative action.
 
-## Before sending an update
+## Historical material
 
-1. Confirm the GitHub repository is public in a signed-out browser.
-2. Confirm the release URL works without hosting authentication and will remain live through judging. Claim any temporary deployment.
-3. Use the release status to describe whether the link is the sample playground or the full signed-in product.
-4. Record and upload the demo. Include live Sarvam output only when the visible source label says Sarvam; do not call fallback output a live model response.
-5. Fill the progress form with the registered identity and the three integrated Sarvam products. Check the final form separately when announced.
-6. Keep meaningful commits on each day actually worked. Do not manufacture a streak or claim future work as complete.
-
-No guaranteed savings, user adoption numbers, bank integrations or production scale claims are made in this package.
+[Checkpoint 2 answers](checkpoint-2.md), [project brief](project-brief.md), [original recording plan](demo-script.md) and [unsent outreach drafts](outreach-drafts.md) are retained for provenance. Use the final links and model claims above for the actual submission.

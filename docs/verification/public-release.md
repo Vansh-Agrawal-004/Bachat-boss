@@ -13,9 +13,14 @@ Public app: https://bachat-boss-theta.vercel.app
 
 Full evidence and limits: [Hosted verification report](2026-12-29-hosted-e2e.md).
 
-## Remaining
+## Final submission readiness
 
-1. Owner confirmation that ordinary personal email-link sign-in arrives and opens the deployed dashboard. Judge password access is verified and does not depend on SMTP.
-2. Final submission review: use the live URL, private judge credentials, the final demo recording and every human teammate's registered details. Nothing has been submitted by the developer.
+The owner confirmed ordinary email-link sign-in works after correcting Supabase URLs. Signed-out access to the public repository and the full 3:29 Drive walkthrough was checked; the video plays without a Google login. The supplied final guidelines specify no hard video limit.
+
+Copy-ready final answers: [Final submission](../submission/final-submission.md). Test-account instructions: [Judge guide](../submission/judge-guide.md). Team emails and judge credentials are kept in a gitignored local handoff; the owner will fill their own registered details and make the final submission.
+
+## Nonblocking integration warning
+
+The main CI check and Vercel deployment succeeded. A separate Supabase Preview check reports an existing `workspaces` table when attempting to replay the migration that was applied manually. Production flows passed independently. An authenticated project owner should reconcile the migration history using [the supported repair procedure](../runbooks/migration-history-repair.md). No remote schema or migration metadata was modified during packaging.
 
 Deployment settings and reproduction: [Full app launch](../runbooks/full-app-launch.md).

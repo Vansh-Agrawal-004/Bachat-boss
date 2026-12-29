@@ -8,11 +8,13 @@ Import transactions, understand spending, choose a small quest, and collect XP f
 
 **Live app:** https://bachat-boss-theta.vercel.app · [Try the synthetic playground](https://bachat-boss-theta.vercel.app/demo)
 
-The dedicated judge login, cloud persistence, quests, English/Hindi coach and browser voice flow passed [hosted verification](docs/verification/2026-12-29-hosted-e2e.md). Judge credentials are supplied privately with the submission.
+Ordinary email-link sign-in is owner-confirmed. The dedicated judge login, cloud persistence, quests, English/Hindi coach and browser voice flow passed [hosted verification](docs/verification/2026-12-29-hosted-e2e.md). Judge credentials are supplied privately with the submission.
 
 ## Public demo and submission
 
 A no-sign-in synthetic playground is available at `/demo`. Its progress stays in the visitor's browser tab, and its coach is explicitly built-in guidance. Signed-in accounts use Supabase and live Sarvam. See [release status](docs/verification/public-release.md) for the verified public URL and [submission kit](docs/submission/README.md) for the brief and walkthrough.
+
+[Final submission answers and judge guide](docs/submission/README.md)
 
 ### Video walkthrough
 

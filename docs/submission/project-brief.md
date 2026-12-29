@@ -44,16 +44,16 @@ Next.js/React/TypeScript modular monolith; Supabase email auth and PostgreSQL wi
 
 ## Validation evidence
 
-The authenticated local verification imported 22 synthetic rows into Supabase, retained them after restarting the app process, completed two quests with exactly 60 XP, recorded a separately labelled user-reported monthly reduction, and received live English/Hindi coach responses. Speech synthesis/transcription passed a separate synthetic adapter round-trip. The microphone journey was not recorded in the embedded browser. Automated tests exercise money rules, retries, RLS/atomicity, UI imports and the public playground. See the verification reports for dates and limits.
+43 hosted checks passed for judge authentication, sample import, server-side custom-upload denial, quest retries and XP uniqueness, persistence across fresh sessions, live English/Hindi chat, Bulbul/Saaras voice and logout. A separate browser Record/Stop/transcript journey passed with synthetic microphone input after a MIME compatibility fix. The owner confirmed ordinary email-link sign-in works. Local checks passed 52 unit/integration tests and 9 browser journeys. See the hosted verification report for scope and limits.
 
 ## Limits and next steps
 
-Single account, INR CSVs; no bank sync, portfolio aggregation, automatic cancellation, investment advice or scheduled reminders. Public playground progress is synthetic and browser-local. Full public onboarding requires SMTP and hosted callback configuration. Shared rate limiting and correction/reversal UX are next steps before broad personal-finance rollout. Savings entries are self-reports, not independently verified bank outcomes.
+Single account, INR CSVs; no bank sync, portfolio aggregation, automatic cancellation, investment advice or scheduled reminders. Public playground progress is synthetic and browser-local. Public onboarding is configured, including owner-confirmed email-link sign-in. Shared rate limiting and correction/reversal UX are next steps before broad personal-finance rollout. Savings entries are self-reports, not independently verified bank outcomes.
 
 ## Links
 
 Repository: https://github.com/Vansh-Agrawal-004/Bachat-boss
 
-Live URL: use the verified URL in `docs/verification/public-release.md`.
+Live URL: https://bachat-boss-theta.vercel.app/
 
-Demo video: attach the uploaded recording link after publishing it. Do not submit a local filesystem path as a video URL.
+Demo video: https://drive.google.com/file/d/1Jb5_WNH5nFh_aSzQXUsmdwN7EbswPJUj/view

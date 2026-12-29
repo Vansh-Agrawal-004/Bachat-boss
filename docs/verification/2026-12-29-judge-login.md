@@ -22,4 +22,4 @@ No password-bearing traces, screenshots or raw Playwright errors are recorded. H
 
 ## Hosted follow-up
 
-The owner completed Production setup and supplied the dedicated test credentials privately. Real hosted authentication, persistence, quests, live Sarvam and logout subsequently passed. A browser recording MIME issue was also fixed and retested. See the [hosted end-to-end report](2026-12-29-hosted-e2e.md) for results and remaining SMTP inbox confirmation.
+The owner completed Production setup and supplied the dedicated test credentials privately. Real hosted authentication, persistence, quests, live Sarvam and logout subsequently passed. A browser recording MIME issue was also fixed and retested. See the [hosted end-to-end report](2026-12-29-hosted-e2e.md) for results and the subsequent owner-confirmed email-link journey.
